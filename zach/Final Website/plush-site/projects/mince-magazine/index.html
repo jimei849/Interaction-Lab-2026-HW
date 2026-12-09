@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mince — Issue 02: The Time Capsule Issue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page" data-view="cover">
+    <!-- Screen 1: cover -->
+    <section class="screen screen--cover" id="cover">
+    <div class="bg" aria-hidden="true">
+      <div class="bg__half bg__half--top">
+        <img class="bg__img bg__img--top" src="assets/7b54b.png" alt="">
+      </div>
+      <div class="bg__half bg__half--bottom">
+        <img class="bg__img bg__img--bottom" src="assets/51be5.png" alt="">
+      </div>
+    </div>
+
+    <h1 class="logo" id="logo" tabindex="0" title="Drag me">
+      <span class="logo__rot">
+        <!-- 2f315.svg is only the letter shape (flat fuscia at 20% opacity): used as a mask for a fuscia fill with an animated iridescent sheen -->
+        <svg viewBox="0 0 532.839 196.242" preserveAspectRatio="none" role="img" aria-label="mince">
+          <defs>
+            <filter id="logo-solid" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 6 0"/>
+            </filter>
+            <mask id="logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="532.839" height="196.242">
+              <image href="assets/2f315.svg" width="532.839" height="196.242" filter="url(#logo-solid)"/>
+            </mask>
+            <!-- colour drift: fuscia -> hot pink -> violet -> blue -> pink -> fuscia (seamless: ends match) -->
+            <linearGradient id="logo-iris" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="532.839" y2="0" spreadMethod="repeat">
+              <stop offset="0"    stop-color="#C23B8E"/>
+              <stop offset="0.22" stop-color="#F08BC8"/>
+              <stop offset="0.45" stop-color="#D48AD6"/>
+              <stop offset="0.65" stop-color="#F2B5A0"/>
+              <stop offset="0.85" stop-color="#F4B6D6"/>
+              <stop offset="1"    stop-color="#C23B8E"/>
+            </linearGradient>
+            <!-- glossy highlight band -->
+            <linearGradient id="logo-sheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0"   stop-color="#fff" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/>
+              <stop offset="1"   stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <!-- soft top-light for a rounded, glossy feel -->
+            <linearGradient id="logo-gloss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0"    stop-color="#fff" stop-opacity="0.35"/>
+              <stop offset="0.45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1"    stop-color="#000" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+          <g mask="url(#logo-mask)">
+            <rect width="532.839" height="196.242" fill="#C23B8E"/>
+            <rect class="logo__iris" x="-532.839" width="1065.678" height="196.242" fill="url(#logo-iris)" opacity="0.65"/>
+            <rect width="532.839" height="196.242" fill="url(#logo-gloss)"/>
+            <rect class="logo__sheen" x="-140" y="-40" width="110" height="280" fill="url(#logo-sheen)"/>
+          </g>
+        </svg>
+      </span>
+    </h1>
+
+    <button class="badge" type="button" id="open-issue" aria-label="Issue 02: go to the home page">
+      <img class="badge__ring" src="assets/1ca3a.svg" alt="">
+      <span class="badge__text">Issue 02</span>
+    </button>
+
+    <p class="title">The<br>Time Capsule Issue</p>
+  </section>
+
+    <!-- Screen 2: home page (sits underneath; the cover fades out while this eases in) -->
+    <section class="screen screen--home" id="home" aria-label="Home – Issue 02, The Time Capsule Issue" inert>
+      <p class="badge badge--home">
+        <img class="badge__ring" src="assets/1ca3a.svg" alt="">
+        <span class="badge__text">Issue 02</span>
+      </p>
+
+      <!-- credits, top left -->
+      <p class="h-text" style="--l:61;--t:136.5">Mince Mag</p>
+      <p class="h-text" style="--l:114;--t:178.5">Issue 02, The Time Capsule<br>Published by Mince<br>Melbourne (Narrm), Australia</p>
+
+      <!-- credits, bottom left -->
+      <p class="h-text" style="--l:61;--t:693.5">Printed by Printgraphics</p>
+      <p class="h-text" style="--l:96;--t:714.5">Melbourne (Narrm), Australia</p>
+      <p class="h-text" style="--l:61;--t:749.5">Special thanks to our contributors, partners</p>
+      <p class="h-text h-text--wrap" style="--l:115;--t:812.5;--w:279">and readers for supporting independent publishing. Unless otherwise noted, all images are courtesy of the respective contributors. Archival images reproduced with permission.</p>
+      <p class="h-text" style="--l:61;--t:890.5">© 2026 Mince and respective contributors.</p>
+      <p class="h-text" style="--l:115;--t:911.5">All rights reserved.</p>
+      <p class="h-text" style="--l:61;--t:954">@mince.mag<br>ISBN 978-1-7644234-1-0</p>
+
+      <!-- paper fold overlay -->
+      <div class="h-abs h-fold" aria-hidden="true" style="--l:-1328;--t:-862;--w:4096;--h:2794"><img src="assets/fe9ce.jpe" alt=""></div>
+
+      <!-- clock: numbers, face and hands -->
+      <div class="h-clock">
+        <div class="h-abs h-num" aria-hidden="true" style="--l:747.66;--t:41.87;--w:110.259;--h:166.609">
+          <div class="h-num__rot" style="--r:13.81"><div class="h-size" style="--w:75.969;--h:152.898"><div class="h-crop" style="--o:0.17"><img src="assets/c2aca.png" alt="" style="height:820.32%;left:-776.89%;top:-93.53%;width:1378.53%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="11" role="button" tabindex="0" aria-label="11 on the clock" style="--l:661.82;--t:70;--w:84.003;--h:155.914">
+          <div class="h-num__rot" style="--r:12.57"><div class="h-size" style="--w:53.092;--h:147.905"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:843.73%;left:-932.08%;top:-115.69%;width:1962.57%"></div></div></div>
+        </div>
+        <div class="h-abs h-num" aria-hidden="true" style="--l:532.84;--t:198.55;--w:119.227;--h:157.563">
+          <div class="h-num__rot" style="--r:10.9"><div class="h-size" style="--w:94;--h:142.354"><div class="h-crop" style="--o:0.17"><img src="assets/c2aca.png" alt="" style="height:871.35%;left:-377.84%;top:-211.44%;width:1101.8%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="9" role="button" tabindex="0" aria-label="9 on the clock" style="--l:462.3;--t:380.23;--w:90.511;--h:158.894">
+          <div class="h-num__rot" style="--r:9.34"><div class="h-size" style="--w:67.056;--h:150"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:822.92%;left:-416.58%;top:-322.44%;width:1537.01%"></div></div></div>
+        </div>
+        <div class="h-abs h-num" aria-hidden="true" style="--l:454.81;--t:568.21;--w:78.535;--h:159.01">
+          <div class="h-num__rot" style="--r:9.57"><div class="h-size" style="--w:53.997;--h:152.152"><div class="h-crop" style="--o:0.32"><img src="assets/c2aca.png" alt="" style="height:811.82%;left:-505.38%;top:-443.38%;width:1910.01%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="7" role="button" tabindex="0" aria-label="7 on the clock" style="--l:499.19;--t:735.97;--w:76.486;--h:162.665">
+          <div class="h-num__rot" style="--r:7.04"><div class="h-size" style="--w:57.705;--h:156.774"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:782.83%;left:-536.78%;top:-535.36%;width:1775.81%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="5" role="button" tabindex="0" aria-label="5 on the clock" style="--l:694.92;--t:770.38;--w:77.261;--h:151.715">
+          <div class="h-num__rot" style="--r:2.8"><div class="h-size" style="--w:70.088;--h:148.466"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:821.38%;left:-701.64%;top:-584.93%;width:1452.78%"></div></div></div>
+        </div>
+        <div class="h-abs h-num" aria-hidden="true" style="--l:794.73;--t:642.7;--w:85.533;--h:152.845">
+          <div class="h-num__rot" style="--r:11.31"><div class="h-size" style="--w:58.393;--h:144.194"><div class="h-crop" style="--o:0.17"><img src="assets/c2aca.png" alt="" style="height:861.43%;left:-1068.82%;top:-523.15%;width:1776.11%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="3" role="button" tabindex="0" aria-label="3 on the clock" style="--l:875.67;--t:459.94;--w:79.521;--h:155.427">
+          <div class="h-num__rot" style="--r:10.86"><div class="h-size" style="--w:52.553;--h:148.181"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:836.96%;left:-1341.89%;top:-382.71%;width:1970.47%"></div></div></div>
+        </div>
+        <div class="h-abs h-num" aria-hidden="true" style="--l:884.54;--t:265.58;--w:94.058;--h:158.23">
+          <div class="h-num__rot" style="--r:14.89"><div class="h-size" style="--w:57.874;--h:148.338"><div class="h-crop" style="--o:0.17"><img src="assets/c2aca.png" alt="" style="height:849.66%;left:-1272.44%;top:-252.94%;width:1818.36%"></div></div></div>
+        </div>
+        <div class="h-abs h-num h-num--btn" data-number="1" role="button" tabindex="0" aria-label="1 on the clock" style="--l:866.88;--t:117.24;--w:47.578;--h:156.129">
+          <div class="h-num__rot" style="--r:12.44"><div class="h-size" style="--w:14.15;--h:156.76"><div class="h-crop" style="--o:1"><img src="assets/c2aca.png" alt="" style="height:795.67%;left:-4990.78%;top:-139.96%;width:7359.78%"></div></div></div>
+        </div>
+        <div class="h-abs" aria-hidden="true" style="--l:588;--t:802;--w:63;--h:145"><div class="h-crop" style="--o:0.17"><img src="assets/c2aca.png" alt="" style="height:840.01%;left:-598.41%;top:-620.01%;width:1614.29%"></div></div>
+        <div class="h-abs" aria-hidden="true" style="--l:420;--t:11;--w:580;--h:980"><div class="h-crop" ><img src="assets/684e1.png" alt="" style="height:124.29%;left:-36.03%;top:-11.02%;width:175.34%"></div></div>
+        <div class="h-abs" aria-hidden="true" style="--l:631;--t:439;--w:336;--h:131"><div class="h-crop" ><img src="assets/ddc53.png" alt="" style="height:908.2%;left:-129.76%;top:-370.07%;width:295.85%"></div></div>
+        <div class="h-abs" aria-hidden="true" style="--l:482;--t:468;--w:260;--h:319"><div class="h-crop" ><img src="assets/8b9be.png" alt="" style="height:333.63%;left:-89.15%;top:-142.48%;width:342.15%"></div></div>
+      </div>
+
+      <!-- ink splatter -->
+      <div class="h-splat" aria-hidden="true">
+        <div class="h-abs" style="--l:212;--t:-89;--w:1022;--h:1224;opacity:.71"><img class="h-cover" src="assets/8917e.png" alt=""></div>
+        <div class="h-abs" style="--l:25;--t:-13;--w:561;--h:197"><div class="h-crop" style="--o:0.93"><img src="assets/8917e.png" alt="" style="height:693.91%;left:-0.03%;top:0%;width:203.46%"></div></div>
+        <div class="h-abs" style="--l:1130;--t:0;--w:307;--h:587"><div class="h-crop" style="--o:0.8"><img src="assets/8917e.png" alt="" style="height:194.89%;left:-211.11%;top:0%;width:311.14%"></div></div>
+        <div class="h-abs" style="--l:0;--t:766;--w:1440;--h:258"><div class="h-crop" style="--o:0.7"><img src="assets/f719d.png" alt="" style="height:667.77%;left:0%;top:-567.77%;width:100.01%"></div></div>
+      </div>
+
+      <h2 class="headline">the<br>time capsule<br>issue</h2>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var page = document.querySelector('.page');
+      var cover = document.getElementById('cover');
+      var home = document.getElementById('home');
+      function show(view) {
+        page.dataset.view = view;
+        cover.inert = view === 'home';
+        home.inert = view !== 'home';
+      }
+      function fromHash() { show(location.hash === '#home' ? 'home' : 'cover'); }
+      document.getElementById('open-issue').addEventListener('click', function () {
+        location.hash = 'home';           // hashchange runs show(); browser Back returns to the cover
+      });
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
+
+  <script>
+    /* Draggable logo: pointer (mouse/touch/pen) drag, arrow keys when focused.
+       The offset is stored in design pixels (1440-wide frame) so it scales with the page. */
+    (function () {
+      var logo = document.getElementById('logo');
+      var page = document.querySelector('.page');
+      var dx = 0, dy = 0;               // current offset, design px
+      function apply() {
+        logo.style.setProperty('--dx', dx);
+        logo.style.setProperty('--dy', dy);
+      }
+      function k() { return page.getBoundingClientRect().width / 1440; }   // screen px per design px
+
+      var drag = null;
+      logo.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        var p = page.getBoundingClientRect(), r = logo.getBoundingClientRect();
+        drag = {
+          id: e.pointerId, x: e.clientX, y: e.clientY, dx: dx, dy: dy, k: k(),
+          // how far it may still move before leaving the page
+          left: r.left - p.left, right: p.right - r.right,
+          up: r.top - p.top, down: p.bottom - r.bottom
+        };
+        logo.setPointerCapture(e.pointerId);
+        logo.classList.add('is-dragging');
+        e.preventDefault();
+      });
+      logo.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var mx = Math.max(-drag.left, Math.min(drag.right, e.clientX - drag.x));
+        var my = Math.max(-drag.up,   Math.min(drag.down,  e.clientY - drag.y));
+        dx = drag.dx + mx / drag.k;
+        dy = drag.dy + my / drag.k;
+        apply();
+      });
+      function end(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        logo.classList.remove('is-dragging');
+      }
+      logo.addEventListener('pointerup', end);
+      logo.addEventListener('pointercancel', end);
+
+      logo.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 40 : 10;
+        var m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+        if (!m) return;
+        e.preventDefault();
+        var p = page.getBoundingClientRect(), r = logo.getBoundingClientRect(), s = k();
+        var mx = Math.max(-(r.left - p.left), Math.min(p.right - r.right,  m[0] * s));
+        var my = Math.max(-(r.top - p.top),   Math.min(p.bottom - r.bottom, m[1] * s));
+        dx += mx / s; dy += my / s;
+        apply();
+      });
+    })();
+  </script>
+
+  <script>
+    /* until an image file is added to assets/, hide its broken-image marker instead of showing it */
+    document.querySelectorAll('img').forEach(function (img) {
+      function hide() { img.style.visibility = 'hidden'; }
+      img.addEventListener('error', hide);
+      if (img.complete && img.naturalWidth === 0) hide();
+    });
+  </script>
+
+  <script>
+    /* Clock numbers 1, 3, 5, 7, 9, 11 are clickable. They don't go anywhere yet:
+       each click fires a "clock-number" event you can listen for later, e.g.
+       document.addEventListener('clock-number', e => console.log(e.detail.number)) */
+    (function () {
+      function press(el) {
+        el.classList.add('is-pressed');
+        setTimeout(function () { el.classList.remove('is-pressed'); }, 250);
+        document.dispatchEvent(new CustomEvent('clock-number', { detail: { number: Number(el.dataset.number) } }));
+      }
+      document.querySelectorAll('.h-num--btn').forEach(function (el) {
+        el.addEventListener('click', function () { press(el); });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(el); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

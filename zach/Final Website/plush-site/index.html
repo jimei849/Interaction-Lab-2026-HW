@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Plush Characters</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="design-page">
+      <header class="page-header">
+        <p>Parsons Interaction Design Lab</p>
+        <p>Izzi Jimenez</p>
+        <p>Fall 2026</p>
+      </header>
+
+      <section class="character-stage" aria-label="Interactive plush characters">
+        <a
+          class="character character--green-bunny plush-trigger"
+          href="projects/my-walk/assignment1A.html"
+          aria-label="Open My Walk"
+          style="--float-order: 0"
+        >
+          <span class="character__float"
+            ><img src="assets/3d274.png" alt="" draggable="false" /><span class="character__caption"
+              >My Walk</span
+            ></span
+          >
+        </a>
+        <a
+          class="character character--cream-bunny plush-trigger"
+          href="projects/interview/assignment1B.html"
+          aria-label="Open Database of Regrets"
+          style="--float-order: 1"
+        >
+          <span class="character__float"
+            ><img src="assets/f341f.png" alt="" draggable="false" /><span class="character__caption"
+              >Database of Regrets</span
+            ></span
+          >
+        </a>
+        <button
+          class="character character--pink-bat plush-trigger"
+          type="button"
+          aria-label="Choose Recipe!"
+          aria-pressed="false"
+          style="--float-order: 2"
+        >
+          <span class="character__float"
+            ><img src="assets/df4ad.png" alt="" draggable="false" /><span class="character__caption"
+              >Recipe!</span
+            ></span
+          >
+        </button>
+
+        <div class="character character--purple-cat" style="--float-order: 3">
+          <span class="character__float">
+            <img src="assets/f5002.png" alt="Purple and red plush characters" draggable="false" />
+            <a
+              class="pair-hit pair-hit--left plush-trigger"
+              href="projects/visuals-only/index.html"
+              aria-label="Open Visuals Only"
+            >
+              <span class="character__caption">Visuals Only</span>
+            </a>
+            <a
+              class="pair-hit pair-hit--right plush-trigger"
+              href="projects/painting-recreation/index.html"
+              aria-label="Open Painting Recreation"
+            >
+              <span class="character__caption">Painting Recreation</span>
+            </a>
+          </span>
+        </div>
+
+        <a
+          class="character character--red-cat plush-trigger"
+          href="projects/website-inspo/index.html"
+          aria-label="Open Website Inspo"
+          style="--float-order: 4"
+        >
+          <span class="character__float"
+            ><img src="assets/ad910.png" alt="" draggable="false" /><span class="character__caption"
+              >Website Inspo</span
+            ></span
+          >
+        </a>
+        <a
+          class="character character--pink-bunny plush-trigger"
+          href="projects/mince-magazine/index.html"
+          aria-label="Open Mince Magazine"
+          style="--float-order: 5"
+        >
+          <span class="character__float"
+            ><img src="assets/a48d0.png" alt="" draggable="false" /><span class="character__caption"
+              >Mince Magazine</span
+            ></span
+          >
+        </a>
+      </section>
+    </main>
+
+    <script>
+      const characters = document.querySelectorAll(".plush-trigger");
+
+      characters.forEach((character) => {
+        character.addEventListener("click", () => {
+          characters.forEach((item) => {
+            const selected = item === character;
+            item.classList.toggle("is-selected", selected);
+            if (item instanceof HTMLButtonElement) {
+              item.setAttribute("aria-pressed", String(selected));
+            }
+          });
+          document
+            .querySelector(".character--purple-cat")
+            .classList.toggle("is-selected", character.classList.contains("pair-hit"));
+        });
+      });
+    </script>
+  </body>
+</html>

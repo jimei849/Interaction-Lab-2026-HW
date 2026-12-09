@@ -1,0 +1,234 @@
+/* Design frame: 1440 × 1024 (the 601px texture halves overflow and are clipped). --u maps design px to the container width. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+
+.page {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1024;
+  overflow: hidden;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: rgba(0, 0, 0, 0.76);
+}
+
+/* Screens: cover on top, home underneath. Going to home: the cover fades out while the
+   home page eases in (ease-in = starts gently, then settles in). Going back: reverse. */
+.screen { position: absolute; inset: 0; overflow: hidden; }
+.screen--cover {
+  z-index: 2;
+  background: #fff;
+  opacity: 1;
+  transition: opacity 0.9s ease-out, visibility 0s linear 0s;
+}
+.screen--home {
+  z-index: 1;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+.page[data-view="home"] .screen--cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s ease-out, visibility 0s linear 1.2s;
+}
+.page[data-view="home"] .screen--home {
+  opacity: 1;
+  transition: opacity 1.6s ease-in;
+}
+
+/* Background: two pre-rotated 601×1440 textures, each turned to fill a 1440×601 half */
+.bg__half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(601 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg__half--top    { top: 0; }
+.bg__half--bottom { top: calc(601 * var(--u)); }
+.bg__img {
+  flex: none;
+  width: calc(601 * var(--u));
+  height: calc(1440 * var(--u));
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.89;
+}
+.bg__img--top    { transform: rotate(-90deg); }
+.bg__img--bottom { transform: rotate(90deg) scaleY(-1); }
+
+/* Logo (rotated 5.14° in the design) */
+.logo {
+  --dx: 0;
+  --dy: 0;
+  translate: calc(var(--dx) * var(--u)) calc(var(--dy) * var(--u));
+  cursor: grab;
+  touch-action: none;          /* let touch drag move the logo instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+  transition: scale 0.2s ease;
+  position: absolute;
+  margin: 0;
+  inset: 38.09% 30.95% 38.17% 30.97%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo__rot {
+  display: block;
+  flex: none;
+  width: hypot(96.7949cqw, 19.6218cqh);
+  height: hypot(-3.20514cqw, 80.3782cqh);
+  transform: rotate(5.14deg);
+}
+.logo__rot svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: 0.85; }
+
+/* "Issue 02" badge (a <button> on the cover) */
+.badge {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  position: absolute;
+  margin: 0;
+  left: calc(1154 * var(--u));
+  top: calc(56 * var(--u));
+  width: calc(196 * var(--u));
+  height: calc(73 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+button.badge { cursor: pointer; transition: transform 0.3s ease; }
+button.badge:hover { transform: scale(1.05); }
+button.badge:active { transform: scale(0.98); }
+button.badge:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 50%; }
+.badge--home { left: calc(1150 * var(--u)); }
+.badge__ring { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.badge__text {
+  position: relative;
+  font-size: calc(32 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* design centres the text at y=93.5 in a ring centred at y=92.5 */
+  transform: translateY(calc(1 * var(--u)));
+}
+
+/* Cover line */
+.title {
+  position: absolute;
+  margin: 0;
+  left: calc(105 * var(--u));
+  top: calc(858 * var(--u));
+  transform: translateY(-50%);
+  width: calc(213 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: 1.3;
+  letter-spacing: calc(-0.32 * var(--u));
+}
+
+/* Logo: iridescent colour drift + a sheen that sweeps across */
+.logo__iris, .logo__sheen { transform-box: view-box; }
+.logo__iris  { animation: logo-iris 14s linear infinite; }
+.logo__sheen { transform: skewX(-20deg) translateX(0); animation: logo-sheen 8s ease-in-out infinite; }
+
+@keyframes logo-iris {
+  from { transform: translateX(0); }
+  to   { transform: translateX(532.839px); }
+}
+@keyframes logo-sheen {
+  0%, 15%  { transform: skewX(-20deg) translateX(0); }
+  70%, 100% { transform: skewX(-20deg) translateX(760px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo__iris, .logo__sheen { animation: none; }
+  .logo__sheen { display: none; }
+}
+
+/* ---------- Issue page ---------- */
+@font-face {
+  font-family: "Delicious";
+  src: local("Delicious"), local("Delicious Regular"),
+       url("assets/fonts/Delicious-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+/* absolutely placed box in design pixels: --l --t --w --h */
+.h-abs {
+  position: absolute;
+  left: calc(var(--l) * var(--u));
+  top: calc(var(--t) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+.h-size { position: relative; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.h-crop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--o, 1); }
+.h-crop img { position: absolute; display: block; max-width: none; }
+.h-cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+
+.h-num { display: flex; align-items: center; justify-content: center; }
+.h-num__rot { flex: none; rotate: calc(var(--r) * 1deg); transition: scale 0.2s ease; }
+
+/* clickable numbers */
+.h-num--btn { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.h-num--btn:hover .h-num__rot { scale: 1.12; }
+.h-num--btn:active .h-num__rot, .h-num--btn.is-pressed .h-num__rot { scale: 0.94; }
+.h-num--btn:focus-visible { outline: 2px dashed rgba(0, 0, 0, 0.5); outline-offset: 4px; }
+
+/* everything layered over the numbers lets clicks pass through to them */
+.h-clock > .h-abs:not(.h-num--btn), .h-splat, .h-splat * , .headline, .h-fold { pointer-events: none; }
+.h-num--btn { pointer-events: auto; }
+
+.h-fold { mix-blend-mode: multiply; opacity: 0.2; pointer-events: none; }
+.h-fold img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+.h-text {
+  position: absolute;
+  margin: 0;
+  left: calc(var(--l) * var(--u));
+  top: calc(var(--t) * var(--u));
+  transform: translateY(-50%);
+  font-size: calc(16 * var(--u));
+  line-height: 1.3;
+  letter-spacing: calc(-0.16 * var(--u));
+  color: rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.h-text--wrap { width: calc(var(--w) * var(--u)); white-space: normal; }
+
+.headline {
+  position: absolute;
+  margin: 0;
+  left: calc(1149.5 * var(--u));
+  top: calc(317.5 * var(--u));
+  transform: translate(-50%, -50%);
+  width: calc(447 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  font: 400 calc(64 * var(--u)) / 0.878 "Delicious", "Arial Rounded MT Bold", "Arial Black", Arial, sans-serif;
+  letter-spacing: calc(-1.28 * var(--u));
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-num__rot { transition: none; }
+  .screen--cover, .screen--home, .page[data-view="home"] .screen--cover, .page[data-view="home"] .screen--home { transition-duration: 0.01s, 0s; }
+  button.badge { transition: none; }
+}
+
+.logo.is-dragging { cursor: grabbing; scale: 1.03; }
+.logo:focus-visible { outline: 2px dashed rgba(0, 0, 0, 0.5); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .logo { transition: none; } }
